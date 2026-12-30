@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Air Guitar</title>
+<meta name="claude:search" content="An electric guitar you play in the air: the webcam tracks your hands, one picks chords or frets and the other strums virtual strings. Has punk, clean, crunch and lead tones, a solo mode, and mouse and keyboard controls.">
+<style>
+  html,body{margin:0;height:100%;background:#0d0b12;color:#eee;font:14px system-ui}
+  body{display:flex;flex-direction:column}
+  header{display:flex;gap:8px;padding:8px;flex-wrap:wrap;align-items:center}
+  main{flex:1;position:relative;min-height:0}
+  canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
+  #chart{flex:1;min-width:180px}
+  #bpm{width:56px}
+  input{font:inherit;background:#221d30;color:#eee;border:1px solid #4a4260;border-radius:8px;padding:7px 10px}
+  button,select{font:inherit;background:#221d30;color:#eee;border:1px solid #4a4260;border-radius:8px;padding:7px 12px;cursor:pointer}
+  #overlay{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:#0d0b12ee;text-align:center;padding:20px}
+  [hidden]{display:none!important}
+  #start{background:#b3202c;font-size:18px;padding:12px 26px}
+  footer{display:flex;flex-wrap:wrap;gap:4px 16px;padding:8px;color:#b9b3c9;justify-content:center}
+  video{position:absolute;width:1px;height:1px;opacity:0}
+</style>
+</head>
+<body>
+<header>
+  <strong>🎸 Air Guitar</strong>
+  <select id="tone" aria-label="Tone"><option value="punk" selected>Punk</option><option value="clean">Clean</option><option value="crunch">Crunch</option><option value="lead">Lead</option></select>
+  <button id="solo">Mode: chords</button>
+  <button id="lefty">Flip for lefties</button>
+  <select id="songs" aria-label="Song"></select>
+  <button id="play">▶ Play song</button>
+  <input id="chart" aria-label="Song chords, one per bar" placeholder="Chords, one per bar">
+  <label>BPM <input id="bpm" type="number" min="60" max="220" value="170"></label>
+</header>
+<main>
+  <canvas id="stage"></canvas>
+  <video id="video" playsinline muted></video>
+  <div id="overlay">
+    <h1>Play it with your hands</h1>
+    <p>Sit back so both hands fit in view. One hand (screen left) picks the chord.<br>
+       The other (screen right) strums: sweep your index fingertip across the strings.</p>
+    <button id="start">Start camera</button>
+    <button id="mouse">Try with mouse and keys</button>
+    <p id="status" role="status">Video stays on your device.</p>
+  </div>
+</main>
+<footer id="legend"></footer>
+<footer id="solohelp" hidden>Slide your fretting hand along the neck to choose the fret · lift it to bend · strum or pick single strings</footer>
+<script type="module" src="./app.js"></script>
+</body>
+</html>
