@@ -4,7 +4,9 @@ An electric guitar you play in the browser with your hands, tracked by webcam.
 One hand picks chords, the other strums. Includes clean, punk, crunch and lead
 tones, a solo mode, and an auto-play mode with follow-along guides.
 
-## Run it
+**[Play it in your browser](https://dr-cath.github.io/air-guitar/)** (desktop Chrome or Edge recommended)
+
+## Run it locally
 
 The camera and audio need a local web server (opening the file directly won't work):
 
