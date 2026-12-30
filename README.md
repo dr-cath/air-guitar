@@ -21,3 +21,10 @@ Then open http://localhost:8000.
 - `song.js`: auto-play songs and chord shapes
 - `audio.js`, `guitar-worklet.js`: amp tones and string synthesis
 - `vendor/`: [MediaPipe Tasks Vision](https://github.com/google-ai-edge/mediapipe) and its hand landmarker model (Apache 2.0)
+
+## License
+
+The code is released under the [MIT License](LICENSE). Two things are not covered by it:
+
+- `vendor/` is MediaPipe, under Apache 2.0.
+- The songs referenced in `song.js` belong to their respective writers and publishers.
